@@ -1,5 +1,6 @@
 ---
 title: "What the calorie counters cost in Canada"
+metaTitle: "MyFitnessPal cost in Canada, and the alternatives"
 description: "Every pricing article I could find was in US dollars and half of them were out of date. So I checked the Canadian prices for MyFitnessPal, Cronometer, Lose It, MacroFactor and PocketChomp myself, and wrote down what the free version of each one actually lets you do."
 metaDescription: "MyFitnessPal, Cronometer, Lose It, MacroFactor and BitePal prices in Canadian dollars, checked on the Canadian App Store, and what each free version does."
 pubDate: "2026-09-25"
