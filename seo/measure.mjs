@@ -117,7 +117,8 @@ async function searchConsole(keyJson, site) {
 /** Searches where the site already shows on pages 1 to 3: the cheapest wins to chase. */
 export function nearMisses(rows) {
   return rows
-    .filter((r) => r.position >= 4 && r.position <= 30 && r.impressions >= 5)
+    // Under 20 impressions in 28 days is noise; DataForSEO's volume list covers the big searches.
+    .filter((r) => r.position >= 4 && r.position <= 30 && r.impressions >= 20)
     .sort((a, b) => b.impressions - a.impressions)
     .slice(0, 25);
 }
