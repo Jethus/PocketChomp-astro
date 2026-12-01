@@ -87,12 +87,10 @@ jobs:
             echo "Not Monday; no report today."
             exit 0
           fi
+          # DataForSEO first, so the one email builds its to-do from it too.
+          node seo/dfs-weekly.mjs --state-dir .seo-private --quiet || echo "DataForSEO failed; the email goes without it."
           node seo/measure.mjs --state-dir .seo-private --quiet
           node seo/email-report.mjs .seo-private/actions.md
-          node seo/dfs-weekly.mjs --state-dir .seo-private --quiet
-          if [ -s .seo-private/dfs-report.md ]; then
-            node seo/email-report.mjs .seo-private/dfs-report.md
-          fi
 
       - name: Save state
         if: always()

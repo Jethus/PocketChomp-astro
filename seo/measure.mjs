@@ -17,6 +17,7 @@ import { createSign } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { AI_SOURCES, HOST, SEARCH_SOURCES, torontoToday } from "./config.mjs";
+import { weeklyEmail } from "./weekly-email.mjs";
 
 const PLAUSIBLE = "https://data.pixelboost.dev/api/v2/query";
 const i = process.argv.indexOf("--state-dir");
@@ -114,22 +115,6 @@ async function searchConsole(keyJson, site) {
 }
 
 /** Searches where the site already shows on pages 1 to 3: the cheapest wins to chase. */
-/** The email: only what needs doing. Empty when nothing does. */
-export function actionsEmail(date, newSites, misses) {
-  const out = [];
-  if (misses.length) {
-    out.push("## Searches to chase", "", "Google already shows these pages at positions 4 to 30. A better title, or the section the search asks for, can move them onto page one.", "");
-    for (const r of misses) out.push(`- "${r.query}" on ${r.page}: position ${r.position}, ${r.impressions} impressions, ${r.clicks} clicks`);
-    out.push("");
-  }
-  if (newSites.length) {
-    out.push("## New sites sending visitors", "", "Each one is a new link or mention. Find the page and add it to seo/links/prospects.json as live.", "");
-    for (const [site, visitors] of newSites) out.push(`- ${site} (${visitors} this week)`);
-    out.push("");
-  }
-  return out.length ? [`# PocketChomp Weekly SEO To-Do (${date})`, "", ...out].join("\n") : "";
-}
-
 export function nearMisses(rows) {
   return rows
     .filter((r) => r.position >= 4 && r.position <= 30 && r.impressions >= 5)
@@ -192,7 +177,10 @@ async function main() {
   mkdirSync(join(stateDir, "reports"), { recursive: true });
   writeFileSync(join(stateDir, "reports", `${today}.json`), JSON.stringify(report, null, 2) + "\n");
   writeFileSync(join(stateDir, "report.md"), lines.join("\n"));
-  writeFileSync(join(stateDir, "actions.md"), actionsEmail(today, newSites, misses));
+  // seo/dfs-weekly.mjs runs first on Mondays; without today's snapshot the email goes without it.
+  const dfsPath = join(stateDir, "dfs", `${today}.json`);
+  const dfs = existsSync(dfsPath) ? JSON.parse(readFileSync(dfsPath, "utf8")) : null;
+  writeFileSync(join(stateDir, "actions.md"), weeklyEmail(today, { newSites, misses, dfs }));
   if (!process.argv.includes("--quiet")) console.log(lines.join("\n"));
 }
 

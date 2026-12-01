@@ -177,8 +177,9 @@ async function main() {
       aio?.references?.some((r) => r.domain === HOST || r.source === HOST || r.url?.includes(HOST)) ||
       aio?.markdown?.toLowerCase().includes("pocketchomp"),
     );
-    const rankedUrl = hit?.url?.includes(`://${HOST}`)
-      ? hit.url.replace(`https://${HOST}`, "") || "/"
+    // The breadcrumb is truncated ("what-calorie-counter..."), so the full URL comes first.
+    const rankedUrl = hit?.url
+      ? new URL(hit.url).pathname
       : hit?.breadcrumb?.replace(/^https?:\/\//, "").replace(HOST, "").replace(/\s*›\s*/g, "/") || (hit ? "/" : null);
     serpChecks.push({
       keyword,

@@ -3,7 +3,8 @@ import { contentHash, parsePage, pathFromFile } from "./lib/page.mjs";
 import { botAllowed, runRules, staleDates } from "./lib/rules.mjs";
 import { ledgerProblems, priceSigns } from "./links/policy.mjs";
 import { changedUrls } from "./indexnow.mjs";
-import { actionsEmail, channelOf, nearMisses, summarise } from "./measure.mjs";
+import { channelOf, nearMisses, summarise } from "./measure.mjs";
+import { chaseList, dfsFindings, weeklyEmail } from "./weekly-email.mjs";
 import { formatDfsReport } from "./dfs-weekly.mjs";
 
 const SITE = "https://pocketchomp.com";
@@ -161,16 +162,70 @@ describe("measure", () => {
     expect(nearMisses(rows).map((r) => r.query)).toEqual(["near"]);
   });
 
+});
+
+describe("weekly email", () => {
+  const tims = { query: "tims nutrition", page: "/restaurants/tim-hortons", position: 8.2, impressions: 40, clicks: 1 };
+  const snap = {
+    date: "2026-11-30",
+    cost: 0.1315,
+    overview: { count: 108, top10: 0, pos_11_20: 1, pos_21_30: 1, etv: 26.2 },
+    backlinks: { rank: 72, referring_main_domains: 35, backlinks_spam_score: 53 },
+    newReferringDomains: [
+      { domain: "junk.xyz", rank: 0, spam: 90, first_seen: "2026-11-29 08:00:00" },
+      { domain: "madeinca.ca", rank: 210, spam: 0, first_seen: "2026-11-28 10:00:00" },
+      { domain: "old.ca", rank: 50, spam: 0, first_seen: "2026-11-01 10:00:00" },
+    ],
+    strikingDistance: [
+      { keyword: "myfitnesspal canada", rank: 19, sv: 590, kd: 21, url: "/blog/what-calorie-counters-cost-in-canada" },
+      { keyword: "mcdonald nutrition canada", rank: 30, sv: 1900, kd: 21, url: "/restaurants/mcdonalds" },
+      { keyword: "Tims Nutrition", rank: 9, sv: 880, kd: 10, url: "/restaurants/tim-hortons" },
+    ],
+    serpChecks: [
+      { keyword: "myfitnesspal canada", rank: 9, url: "/blog/what-calorie-counters-cost-in-canada", hasAiOverview: true, inAiOverview: false },
+      { keyword: "protein calculator", rank: 2, url: "/tools/protein-calculator", hasAiOverview: true, inAiOverview: true },
+      { keyword: "pocketchomp", rank: null, url: null, hasAiOverview: false, inAiOverview: false },
+    ],
+  };
+
   it("emails nothing when there is nothing to do", () => {
-    expect(actionsEmail("2026-11-23", [], [])).toBe("");
+    expect(weeklyEmail("2026-11-23", {})).toBe("");
   });
 
-  it("emails only the to-do", () => {
-    const text = actionsEmail("2026-11-23", [["reddit.com", 3]], [{ query: "tims nutrition", page: "/restaurants/tim-hortons", position: 8.2, impressions: 40, clicks: 1 }]);
-    expect(text.split("\n")[0]).toBe("# PocketChomp Weekly SEO To-Do (2026-11-23)");
+  it("emails the Search Console to-do without a DataForSEO snapshot", () => {
+    const text = weeklyEmail("2026-11-23", { newSites: [["reddit.com", 3]], misses: [tims] });
+    expect(text.split("\n")[0]).toBe("# PocketChomp Weekly SEO (2026-11-23)");
     expect(text).toContain('- "tims nutrition" on /restaurants/tim-hortons: position 8.2, 40 impressions, 1 clicks');
-    expect(text).toContain("- reddit.com (3 this week)");
-    expect(text).not.toContain("Visitors, last 28 days");
+    expect(text).toContain("- reddit.com (3 visitors this week)");
+    expect(text).not.toContain("## Numbers");
+  });
+
+  it("finds searches in reach, preferring the live position, and only this week's real links", () => {
+    const found = dfsFindings(snap, "2026-11-23");
+    expect(found.searches.map((s) => [s.query, s.position])).toEqual([
+      ["myfitnesspal canada", 9],
+      ["mcdonald nutrition canada", 30],
+      ["Tims Nutrition", 9],
+    ]);
+    expect(found.links.map((d) => d.domain)).toEqual(["madeinca.ca"]);
+    expect(found.junk.map((d) => d.domain)).toEqual(["junk.xyz"]);
+  });
+
+  it("merges both sources into one list, biggest search first", () => {
+    const list = chaseList([tims, { ...tims, query: "nutrition chart canada", impressions: 7, clicks: 0 }], dfsFindings(snap, "2026-11-23").searches);
+    expect(list.map((r) => r.query)).toEqual(["mcdonald nutrition canada", "tims nutrition", "myfitnesspal canada", "nutrition chart canada"]);
+    expect(list[1]).toMatchObject({ volume: 880, impressions: 40 });
+  });
+
+  it("puts the DataForSEO to-do and numbers in the same email", () => {
+    const text = weeklyEmail("2026-11-30", { newSites: [["alternativeto.net", 1]], misses: [tims], dfs: snap });
+    expect(text).toContain('- "mcdonald nutrition canada" on /restaurants/mcdonalds: position 30, 1900 searches a month');
+    expect(text).toContain('- "tims nutrition" on /restaurants/tim-hortons: position 8.2, 880 searches a month, 40 impressions, 1 clicks');
+    expect(text).toContain("- madeinca.ca (linked 2026-11-28, rank 210)");
+    expect(text).not.toContain("old.ca");
+    expect(text).toContain("1 new linking site this week looks like spam (90% spam score)");
+    expect(text).toContain("in the top 30 for 2 of 3 (myfitnesspal canada #9, protein calculator #2). Cited in 1 of 2 AI Overviews.");
+    expect(text).toContain("- DataForSEO cost: $0.13");
   });
 });
 

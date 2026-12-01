@@ -1,6 +1,6 @@
 /**
- * Emails the SEO to-do that seo/measure.mjs wrote (searches to chase, new
- * sites sending visitors), and sends nothing when it is empty. The daily job
+ * Emails the weekly SEO email that seo/measure.mjs wrote (seo/weekly-email.mjs),
+ * and sends nothing when it is empty. The daily job
  * runs it on Mondays instead of printing it: this repo is public, and so is
  * everything an Actions run writes.
  *
