@@ -1,8 +1,8 @@
 ---
 chain: "McDonald's"
-title: "McDonald's Canada nutrition and calories"
-metaDescription: "Calories, protein, carbs, fat, sugar and sodium for {count} McDonald's Canada menu items, every size, per serving."
-h1: "McDonald's Canada nutrition and calories"
+title: "McDonald's Canada nutrition chart and calories"
+metaDescription: "Calories, protein, carbs, fat, sugar and sodium for {count} McDonald's Canada menu items, every size, per serving. Print it or save it as a PDF."
+h1: "McDonald's Canada nutrition chart and calories"
 intro: "Calories, protein, carbs, fat, sugar and sodium for {count} items on the Canadian menu, every size, per serving."
 sourceUrl: "https://www.mcdonalds.com/ca/en-ca/full-menu.html"
 checked: 2026-11-10
@@ -16,6 +16,8 @@ faq:
     a: "Medium World Famous Fries are {Medium World Famous Fries|calories} calories for {Medium World Famous Fries|serving}."
   - q: "How many calories are in 10 Chicken McNuggets?"
     a: "{10 Chicken McNuggets|calories} calories and {10 Chicken McNuggets|protein} g of protein."
+  - q: "Can I print this chart or save it as a PDF?"
+    a: "Yes. Use Print or save as PDF above the menu. It prints the items on screen, so search or pick a section first to print only those."
   - q: "Where do these numbers come from?"
     a: "From McDonald's Canada's own nutrition information on mcdonalds.com/ca: each item's nutrition page, and its nutrition calculator for the other sizes."
 ---
