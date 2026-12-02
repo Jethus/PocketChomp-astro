@@ -4,7 +4,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { ogPath } from "../../lib/og-cards";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
-import SignupForm from "../../components/ui/SignupForm.astro";
+import AppCta from "../../components/ui/AppCta.astro";
 import { getPublishedPosts } from "../../lib/blog";
 
 export async function getStaticPaths() {
@@ -194,14 +194,14 @@ function tagClass(tag: string): string {
           </nav>
         )}
 
-        <!-- Newsletter strip -->
-        <div class="newsletter-strip mt-16 rounded-[1.5rem] border border-border bg-surface p-8 md:p-10">
-          <h3 class="font-heading font-black tracking-tight">Field notes in your inbox.</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-            One post per build. No spam. Unsubscribe any time.
+        <!-- App install & email CTA -->
+        <div class="cta-panel mt-16">
+          <h3 class="font-heading text-2xl font-black tracking-tight text-foreground">Track your food without the clutter.</h3>
+          <p class="mt-2 max-w-xl text-sm leading-relaxed text-foreground-soft">
+            PocketChomp is free on Android with real Canadian groceries, free barcode scanning, no ads, and no account needed.
           </p>
-          <div class="mt-5">
-            <SignupForm placeholder="you@example.com" buttonText="Subscribe" placement="blog-post" />
+          <div class="mt-5 max-w-xl">
+            <AppCta placement="blog" content={post.id} />
           </div>
         </div>
       </div>
@@ -564,5 +564,13 @@ function tagClass(tag: string): string {
     color: var(--color-foreground);
     line-height: 1.25;
     letter-spacing: -0.005em;
+  }
+
+  .cta-panel {
+    border-radius: 1.6rem;
+    border: 1px solid color-mix(in oklab, var(--primary) 30%, var(--border));
+    background: color-mix(in oklab, var(--primary) 9%, var(--surface));
+    box-shadow: var(--shadow-elevated);
+    padding: 2.25rem 2rem;
   }
 </style>

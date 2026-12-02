@@ -9,12 +9,18 @@ interface Props {
   description: string;
   lastUpdated: string;
   lede?: string;
+  noindex?: boolean;
 }
 
-const { title, description, lastUpdated, lede } = Astro.props as Props;
+const { title, description, lastUpdated, lede, noindex = false } = Astro.props as Props;
 ---
 
 <BaseLayout title={title} description={description}>
+  {noindex && (
+    <Fragment slot="head">
+      <meta name="robots" content="noindex" />
+    </Fragment>
+  )}
   <Header />
   <main>
     <SectionShell innerClass="max-w-3xl">

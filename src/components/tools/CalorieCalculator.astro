@@ -1,9 +1,13 @@
 ---
+import { playStoreUrl } from "../../consts";
+import Button from "../ui/Button.astro";
+
 interface Props {
   mode: "tdee" | "deficit" | "bmr" | "macro" | "protein";
+  slug?: string;
 }
 
-const { mode } = Astro.props;
+const { mode, slug } = Astro.props;
 
 // BMR is a resting figure — activity, goal and pace don't enter the formula,
 // so the form drops them rather than showing inputs that change nothing.
@@ -291,6 +295,19 @@ const defaultGoal = mode === "deficit" || mode === "macro" ? "lose" : "maintain"
         That pace puts your target below a safe floor for your stats. Pick a
         slower pace — a deficit you can sustain beats one that burns you out.
       </p>
+
+      <div class="calc__cta">
+        <Button
+          href={playStoreUrl("tool-result", slug ?? mode)}
+          size="md"
+          variant="accent"
+          data-play-link
+          data-placement="tool-result"
+          data-content={slug ?? mode}
+        >
+          Track this target in PocketChomp →
+        </Button>
+      </div>
 
       <p class="calc__privacy">Runs in your browser. Nothing is stored or sent.</p>
     </div>
@@ -988,6 +1005,12 @@ const defaultGoal = mode === "deficit" || mode === "macro" ? "lose" : "maintain"
     line-height: 1.4;
     color: var(--foreground-soft);
     text-align: center;
+  }
+
+  .calc__cta {
+    margin: 1.25rem 0 0;
+    display: flex;
+    justify-content: center;
   }
 
   .calc__privacy {

@@ -82,9 +82,13 @@ export default defineConfig({
   ],
   integrations: [
     mdx(),
-    // /confirmation, /thanks, and /go are non-indexable utility pages; keep them out.
+    // /confirmation, /thanks, /go, and /delete-account are non-indexable utility pages; keep them out.
     sitemap({
-      filter: (page) => !page.includes("/thanks") && !page.includes("/confirmation") && !page.endsWith("/go"),
+      filter: (page) =>
+        !page.includes("/thanks") &&
+        !page.includes("/confirmation") &&
+        !page.endsWith("/go") &&
+        !page.includes("/delete-account"),
       serialize(item) {
         const date = lastmod.get(item.url.replace(/\/$/, ""));
         if (date) item.lastmod = date;

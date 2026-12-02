@@ -20,6 +20,8 @@ faq:
     a: "A medium Original Blend, black, is {Medium Coffee Original Blend|calories} calories. Cream and sugar are what add up. A medium French Vanilla is {Medium French Vanilla|calories} calories."
   - q: "How many calories are in a Timbit?"
     a: "An Old Fashioned Glazed Timbit is {Old Fashioned Glazed Timbit|calories} calories and a Honey Dip Timbit is {Honey Dip Timbit|calories}. A Honey Dip Donut is {Honey Dip Donut|calories}."
+  - q: "What are the highest-protein items at Tim Hortons?"
+    a: "On the lunch menu, a Large Turkey Bacon Club with Mayo has {Large Turkey Bacon Club with Mayo|protein} g of protein ({Large Turkey Bacon Club with Mayo|calories} calories), 5 Piece Chicken Strips have {5 Piece Chicken Strips|protein} g ({5 Piece Chicken Strips|calories} calories), and a Grilled Chicken Caesar Wrap gives {Grilled Chicken Caesar Wrap|protein} g for {Grilled Chicken Caesar Wrap|calories} calories. The Turkey Melt and Ham Melt each carry {Turkey Melt|protein} g of protein at {Turkey Melt|calories} calories."
   - q: "Where do these numbers come from?"
     a: "From Tim Hortons' own Canadian nutrition information: the menu data behind timhortons.ca, and its August 2025 printed nutrition guide where the two agree. Where they disagree, the current website wins."
 ---

@@ -27,9 +27,10 @@ export const GET: APIRoute = async ({ site }) => {
 
 Key facts:
 
-- Platform: Android, on Google Play (${PLAY_STORE_URL}). iOS is planned, not available.
-- Outside Canada: works in the US too. USDA foods ship in the app and barcode lookups fall back to Open Food Facts worldwide; US store-brand coverage is thinner than Canadian. It is not on Google Play in the US yet.
+- Platform: Android, on Google Play in Canada and the US (${PLAY_STORE_URL}). iOS is planned, not available.
+- Outside Canada: available on Google Play in Canada and the US. USDA foods ship in the app and barcode lookups fall back to Open Food Facts worldwide; US store-brand coverage is thinner than Canadian.
 - Food database: ${foodsFigure}+ foods, ${canadianFoodsFigure}+ of them Canadian (counted ${countedOn}), built on Health Canada's Canadian Nutrient File, USDA, Canadian store and house brands, Canadian restaurant menus, and Open Food Facts. Breakdown by source: ${base}/database
+- PocketChomp+ price: CA$6.99 a month or CA$39.99 a year. The annual plan has a 14-day free trial; the monthly plan has none.
 - Free tier: barcode scanning, label scanning, all micronutrients, offline logging, custom goals. No ads on any tier.
 - Privacy: logs are written to the phone first. Sync is opt-in. No account is needed to use the app. The data receipt (Settings › Privacy & Data) lists everything the app sends, and user data is never sold.
 - Made by a solo developer in Toronto, Canada.

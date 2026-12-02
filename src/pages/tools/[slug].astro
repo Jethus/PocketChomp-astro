@@ -107,7 +107,7 @@ const schema = {
         </p>
       </div>
 
-      <CalorieCalculator mode={mode} />
+      <CalorieCalculator mode={mode} slug={entry.id} />
 
       <div>
         <h2 class="fs-m text-foreground">After 14 days of tracking</h2>
@@ -135,7 +135,7 @@ const schema = {
         <h2 class="fs-m text-foreground">{ctaHeadline}</h2>
         <p class="mt-2 max-w-xl text-foreground-soft">{ctaNote}</p>
         <div class="mt-5 max-w-xl">
-          <AppCta placement="tool" />
+          <AppCta placement="tool" content={entry.id} />
         </div>
       </div>
 

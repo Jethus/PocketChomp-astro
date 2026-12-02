@@ -3,11 +3,13 @@ import { fillFoodStats } from "../../lib/foodStats";
 import { getCollection, render } from "astro:content";
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { playStoreUrl } from "../../consts";
 import { ogPath } from "../../lib/og-cards";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import SectionShell from "../../components/ui/SectionShell.astro";
 import AppCta from "../../components/ui/AppCta.astro";
+import Button from "../../components/ui/Button.astro";
 import FaqList from "../../components/ui/FaqList.astro";
 
 export async function getStaticPaths() {
@@ -133,6 +135,22 @@ const schema = {
         </div>
       </div>
 
+      <aside class="inline-cta" aria-label="Try PocketChomp on Android">
+        <p class="inline-cta__copy">
+          <strong>Thinking of switching from {competitor}?</strong> PocketChomp is free on Android — barcode scanning included, no ads, no account needed.
+        </p>
+        <Button
+          href={playStoreUrl("vs-top", entry.id)}
+          size="md"
+          variant="accent"
+          data-play-link
+          data-placement="vs-top"
+          data-content={entry.id}
+        >
+          Get it free →
+        </Button>
+      </aside>
+
       <div class="vs-features">
         {filledFeatures.map((feature) => (
           <section class="vs-feature">
@@ -164,7 +182,7 @@ const schema = {
         <h2 class="fs-m text-foreground">{ctaHeadline}</h2>
         <p class="mt-2 max-w-xl text-foreground-soft">{ctaNote}</p>
         <div class="mt-5 max-w-xl">
-          <AppCta placement="vs" />
+          <AppCta placement="vs" content={entry.id} />
         </div>
       </div>
 
@@ -351,6 +369,30 @@ const schema = {
     .vs-table th {
       letter-spacing: 0.06em;
     }
+  }
+
+  .inline-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    padding: 1.1rem 1.35rem;
+    border-radius: var(--radius-card);
+    border: 1px solid color-mix(in oklab, var(--primary) 28%, var(--border));
+    background: color-mix(in oklab, var(--primary) 7%, var(--surface));
+  }
+
+  .inline-cta__copy {
+    margin: 0;
+    max-width: 38rem;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--foreground-soft);
+  }
+
+  .inline-cta__copy strong {
+    color: var(--foreground);
   }
 
   .cta-panel {

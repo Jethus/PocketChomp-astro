@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import SectionShell from "../components/ui/SectionShell.astro";
+import AppCta from "../components/ui/AppCta.astro";
 import FaqList from "../components/ui/FaqList.astro";
 import { canadianFoodsFigure, countedOn, foodStats, foodsFigure, formatCount, type SourceCount } from "../lib/foodStats";
 
@@ -205,6 +206,16 @@ const countOf = (name: string) => groups.grocery.sources.find((s) => s.name === 
         <p class="mt-3 text-sm text-muted-foreground">Only what you type is kept. No name, email or IP address.</p>
       </section>
 
+      <div class="cta-panel mt-14">
+        <h2 class="fs-m text-foreground">Search every food in the app.</h2>
+        <p class="mt-2 max-w-xl text-foreground-soft">
+          Free on Android, no ads, no account needed. Barcode scanning and nutrition-label scanning included.
+        </p>
+        <div class="mt-5 max-w-xl">
+          <AppCta placement="database" content="database" />
+        </div>
+      </div>
+
       <section class="mt-14">
         <h2 class="fs-m text-foreground">Frequently asked questions</h2>
         <FaqList items={faq} class="mt-5" />
@@ -402,5 +413,13 @@ const countOf = (name: string) => groups.grocery.sources.find((s) => s.name === 
     list-style: disc;
     color: var(--foreground-soft);
     line-height: 1.6;
+  }
+
+  .cta-panel {
+    border-radius: 1.6rem;
+    border: 1px solid color-mix(in oklab, var(--primary) 30%, var(--border));
+    background: color-mix(in oklab, var(--primary) 9%, var(--surface));
+    box-shadow: var(--shadow-elevated);
+    padding: 2.25rem 2rem;
   }
 </style>
