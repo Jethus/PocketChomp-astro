@@ -15,6 +15,7 @@ import ClosingCTA from "../components/ClosingCTA.astro";
 import Footer from "../components/Footer.astro";
 import { getImage } from "astro:assets";
 import { getEntry } from "astro:content";
+import { founder, organizationRef } from "../lib/schema";
 
 const PAGE_TITLE = "Free Canadian Calorie Counter & Macro Tracker App";
 const PAGE_DESCRIPTION = SITE_DESCRIPTION;
@@ -32,20 +33,17 @@ const screenshots = await Promise.all(
     caption: screen.alt,
   })),
 );
-const logoURL = new URL("/web-app-manifest-512x512.png", Astro.site).toString();
-const homeURL = new URL("/", Astro.site).toString();
+const org = organizationRef(Astro.site!);
+const logoURL = org.logo;
+const homeURL = org.url;
 // Who makes the app, so answer engines tie the brand, the site and the Play listing
-// to one entity. Matches "Who we are" on /privacy and /terms.
+// to one entity. Blog posts name the same Organization and Person (src/lib/schema.ts).
 const orgLd = {
-  "@type": "Organization",
-  "@id": `${homeURL}#organization`,
-  name: "PocketChomp",
+  ...org,
   // Google corrects "pocketchomp" to "pocket champ"; name the two-word spelling too.
   alternateName: "Pocket Chomp",
-  url: homeURL,
-  logo: logoURL,
   email: "josh@pocketchomp.com",
-  founder: { "@type": "Person", name: "Josh Del Vecchio" },
+  founder: founder(Astro.site!),
   address: { "@type": "PostalAddress", addressRegion: "ON", addressCountry: "CA" },
   sameAs: [PLAY_STORE_URL, "https://www.tiktok.com/@pocketchomp", "https://www.instagram.com/pocketchomp/"],
 };

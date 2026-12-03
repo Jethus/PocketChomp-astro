@@ -6,6 +6,7 @@ import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import AppCta from "../../components/ui/AppCta.astro";
 import { getPublishedPosts } from "../../lib/blog";
+import { founder, organizationRef } from "../../lib/schema";
 
 export async function getStaticPaths() {
   const sorted = await getPublishedPosts();
@@ -75,7 +76,12 @@ function tagClass(tag: string): string {
       "description": post.data.description,
       "datePublished": post.data.pubDate.toISOString(),
       ...(post.data.updatedDate && { "dateModified": post.data.updatedDate.toISOString() }),
-      "author": { "@type": "Person", "name": "Josh" },
+      // The visible byline says "Josh"; the markup gives the full name, as the
+      // home page's founder does, so the posts and the company read as one person.
+      "author": founder(Astro.site!),
+      "publisher": organizationRef(Astro.site!),
+      // The post's social card, the same one og:image points at.
+      "image": new URL(ogPath(`blog/${post.id}`), Astro.site).toString(),
       "url": new URL(Astro.url.pathname, Astro.site).toString(),
     })} />
     {faqLd && <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />}
