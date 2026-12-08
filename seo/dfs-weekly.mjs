@@ -43,21 +43,53 @@ function parseArgs(argv) {
   };
 }
 
-async function dfsPost(authHeader, path, body) {
-  const res = await fetch(`${API}${path}`, {
-    method: "POST",
-    headers: { Authorization: authHeader, "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok || json.status_code >= 40000) {
-    throw new Error(`DataForSEO ${path} failed (${res.status} / ${json.status_code}): ${json.status_message ?? "unknown"}`);
+const RETRYABLE_DFS_CODES = new Set([40101, 40204, 50000, 50300, 50400]);
+
+async function dfsPost(authHeader, path, body, { retries = 3, baseDelayMs = 1500 } = {}) {
+  let lastErr;
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(`${API}${path}`, {
+        method: "POST",
+        headers: { Authorization: authHeader, "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const json = await res.json().catch(() => ({}));
+      const topCode = json.status_code;
+      if (!res.ok || topCode >= 40000) {
+        const retryable = res.status >= 500 || res.status === 429 || topCode >= 50000 || RETRYABLE_DFS_CODES.has(topCode);
+        const err = new Error(`DataForSEO ${path} failed (${res.status} / ${topCode}): ${json.status_message ?? "unknown"}`);
+        if (retryable && attempt < retries) {
+          lastErr = err;
+          await new Promise((r) => setTimeout(r, baseDelayMs * attempt));
+          continue;
+        }
+        throw err;
+      }
+      const task = json.tasks?.[0];
+      if (!task || task.status_code >= 40000) {
+        const code = task?.status_code;
+        const retryable = !task || code >= 50000 || RETRYABLE_DFS_CODES.has(code);
+        const err = new Error(`DataForSEO task ${path} failed (${code}): ${task?.status_message ?? "unknown"}`);
+        if (retryable && attempt < retries) {
+          lastErr = err;
+          await new Promise((r) => setTimeout(r, baseDelayMs * attempt));
+          continue;
+        }
+        throw err;
+      }
+      return { result: task.result?.[0] ?? {}, cost: task.cost ?? 0 };
+    } catch (err) {
+      lastErr = err;
+      const isNetwork = err?.name === "TypeError" || /fetch|network|timeout|ECONN/i.test(err?.message ?? "");
+      if (isNetwork && attempt < retries) {
+        await new Promise((r) => setTimeout(r, baseDelayMs * attempt));
+        continue;
+      }
+      throw err;
+    }
   }
-  const task = json.tasks?.[0];
-  if (!task || task.status_code >= 40000) {
-    throw new Error(`DataForSEO task ${path} failed (${task?.status_code}): ${task?.status_message ?? "unknown"}`);
-  }
-  return { result: task.result?.[0] ?? {}, cost: task.cost ?? 0 };
+  throw lastErr;
 }
 
 /** Pure diff + markdown formatter so the weekly report logic is unit-testable. */
@@ -96,7 +128,8 @@ export function formatDfsReport(current, previous) {
   if (current.serpChecks?.length) {
     lines.push("## Core Canadian SERP & AI Overview Tracker", "", "| Keyword | Organic Pos | In AI Overview? | Ranking URL |", "|---|---:|---|---|");
     for (const s of current.serpChecks) {
-      lines.push(`| ${s.keyword} | ${s.rank ?? "—"} | ${s.inAiOverview ? "YES" : s.hasAiOverview ? "No (AIO present)" : "No AIO"} | ${s.url ?? "—"} |`);
+      const aioLabel = s.error ? "error" : s.inAiOverview ? "YES" : s.hasAiOverview ? "No (AIO present)" : "No AIO";
+      lines.push(`| ${s.keyword} | ${s.error ? "err" : (s.rank ?? "—")} | ${aioLabel} | ${s.url ?? "—"} |`);
     }
     lines.push("");
   }
@@ -124,6 +157,17 @@ function loadPrevious(dir, today) {
     .sort();
   if (!files.length) return null;
   return JSON.parse(readFileSync(join(dir, files[files.length - 1]), "utf8"));
+}
+
+export function isOwnDomain(url, domain) {
+  if (domain === HOST || domain === `www.${HOST}`) return true;
+  if (!url) return false;
+  try {
+    const h = new URL(url).hostname;
+    return h === HOST || h === `www.${HOST}`;
+  } catch {
+    return false;
+  }
 }
 
 async function main() {
@@ -164,30 +208,31 @@ async function main() {
 
   const serpChecks = [];
   for (const keyword of CORE_KEYWORDS) {
-    const s = await dfsPost(auth, "/v3/serp/google/organic/live/advanced", [{ keyword, location_code: CA, language_code: "en", depth: 30 }]);
-    cost += s.cost;
-    const items = s.result.items ?? [];
-    const hit = items.find(
-      (it) =>
-        it.type === "organic" &&
-        (it.domain === HOST || it.website_name === HOST || it.breadcrumb?.includes(HOST) || it.url?.includes(`://${HOST}`)),
-    );
-    const aio = items.find((it) => it.type === "ai_overview");
-    const inAiOverview = Boolean(
-      aio?.references?.some((r) => r.domain === HOST || r.source === HOST || r.url?.includes(HOST)) ||
-      aio?.markdown?.toLowerCase().includes("pocketchomp"),
-    );
-    // The breadcrumb is truncated ("what-calorie-counter..."), so the full URL comes first.
-    const rankedUrl = hit?.url
-      ? new URL(hit.url).pathname
-      : hit?.breadcrumb?.replace(/^https?:\/\//, "").replace(HOST, "").replace(/\s*›\s*/g, "/") || (hit ? "/" : null);
-    serpChecks.push({
-      keyword,
-      rank: hit?.rank_group ?? null,
-      url: rankedUrl,
-      hasAiOverview: Boolean(aio),
-      inAiOverview,
-    });
+    try {
+      const s = await dfsPost(auth, "/v3/serp/google/organic/live/advanced", [{ keyword, location_code: CA, language_code: "en", depth: 30 }]);
+      cost += s.cost;
+      const items = s.result.items ?? [];
+      const hit = items.find((it) => it.type === "organic" && isOwnDomain(it.url, it.domain));
+      const aio = items.find((it) => it.type === "ai_overview");
+      const inAiOverview = Boolean(
+        aio?.references?.some((r) => r.domain === HOST || r.source === HOST || r.url?.includes(HOST)) ||
+        aio?.markdown?.toLowerCase().includes("pocketchomp"),
+      );
+      // The breadcrumb is truncated ("what-calorie-counter..."), so the full URL comes first.
+      const rankedUrl = hit?.url
+        ? new URL(hit.url).pathname
+        : hit?.breadcrumb?.replace(/^https?:\/\//, "").replace(HOST, "").replace(/\s*›\s*/g, "/") || (hit ? "/" : null);
+      serpChecks.push({
+        keyword,
+        rank: hit?.rank_group ?? null,
+        url: rankedUrl,
+        hasAiOverview: Boolean(aio),
+        inAiOverview,
+      });
+    } catch (err) {
+      console.error(`SERP check failed for "${keyword}": ${err.message}`);
+      serpChecks.push({ keyword, rank: null, url: null, hasAiOverview: false, inAiOverview: false, error: err.message });
+    }
   }
 
   let aiMentions = null;

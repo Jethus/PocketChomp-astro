@@ -5,7 +5,7 @@ import { ledgerProblems, priceSigns } from "./links/policy.mjs";
 import { changedUrls } from "./indexnow.mjs";
 import { channelOf, nearMisses, summarise } from "./measure.mjs";
 import { chaseList, dfsFindings, weeklyEmail } from "./weekly-email.mjs";
-import { formatDfsReport } from "./dfs-weekly.mjs";
+import { formatDfsReport, isOwnDomain } from "./dfs-weekly.mjs";
 
 const SITE = "https://pocketchomp.com";
 const config = { site: SITE, host: "pocketchomp.com", answerBots: ["Googlebot", "OAI-SearchBot"], trainingBots: ["GPTBot"], llmsExempt: [] };
@@ -254,5 +254,20 @@ describe("dfs-weekly", () => {
     expect(md).toContain("| myfitnesspal alternative canada | 8 | YES | /vs/myfitnesspal |");
     expect(md).toContain("madeinca.ca");
     expect(md).toContain("Mentions: **2**");
+  });
+
+  it("renders failed SERP checks without aborting the report", () => {
+    const md = formatDfsReport({
+      date: "2026-12-08",
+      cost: 0.05,
+      serpChecks: [{ keyword: "pocketchomp", rank: null, url: null, hasAiOverview: false, inAiOverview: false, error: "40101" }],
+    });
+    expect(md).toContain("| pocketchomp | err | error | — |");
+  });
+
+  it("matches only pocketchomp.com hostnames, not third-party /goto redirects", () => {
+    expect(isOwnDomain("https://pocketchomp.com/blog/x", "pocketchomp.com")).toBe(true);
+    expect(isOwnDomain("https://www.pocketchomp.com/", "www.pocketchomp.com")).toBe(true);
+    expect(isOwnDomain("https://other.com/goto?url=https://pocketchomp.com", "other.com")).toBe(false);
   });
 });
