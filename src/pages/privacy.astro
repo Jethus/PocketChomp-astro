@@ -1,14 +1,14 @@
 ---
 import LegalLayout from "../layouts/LegalLayout.astro";
 
-const LAST_UPDATED = "November 27, 2026";
+const LAST_UPDATED = "December 8, 2026";
 ---
 
 <LegalLayout
   title="Privacy Policy & Data Handling"
   description="How PocketChomp handles your data: on your device by default, no ads, never sold, and every server-side feature named."
   lastUpdated={LAST_UPDATED}
-  lede="PocketChomp is built to keep your food log on your phone. This page explains exactly what leaves it, when, and why. It applies to the PocketChomp Android app and to pocketchomp.com."
+  lede="PocketChomp is built to keep your food log on your phone. This page explains exactly what leaves it, when, and why. It applies to the PocketChomp iOS and Android apps and to pocketchomp.com."
 >
   <section>
     <h2 class="fs-s">The short version</h2>
@@ -16,7 +16,7 @@ const LAST_UPDATED = "November 27, 2026";
       <li>Everything you log is stored on your device first. You can use the whole app as a guest with no account.</li>
       <li>Cloud sync is opt-in. It only happens if you sign in.</li>
       <li>We show no ads and we never sell, rent, or trade personal data.</li>
-      <li>Usage analytics are off by default. Crash reports are on, and they never include your food log or identity.</li>
+      <li>Usage analytics are off by default. Crash reports are on by default (you can turn them off in Settings), and they never include your food log or identity.</li>
       <li>A few features need a server. Each one is listed below, along with the third party involved.</li>
       <li>You can export or delete everything at any time.</li>
     </ul>
@@ -48,13 +48,14 @@ const LAST_UPDATED = "November 27, 2026";
   <section>
     <h2 class="fs-s">Accounts and cloud sync</h2>
     <p>
-      You can create an account with an email address (we send a one-time code) or with Google
-      Sign-In. When you sign in, the data listed above is synced to our database so it can be
-      backed up and restored on another device. Your local copy stays on your phone.
+      You can create an account with an email address (we send a one-time code), Sign in with
+      Apple, or Google Sign-In. When you sign in, the data listed above is synced to our database
+      so it can be backed up and restored on another device. Your local copy stays on your phone.
     </p>
     <p>
-      Our database and authentication are hosted by <a href="https://supabase.com/privacy" rel="noopener">Supabase</a>. Google Sign-In shares
-      your name and email address with us. We use the first name as a display name and nothing else.
+      Our database and authentication are hosted by <a href="https://supabase.com/privacy" rel="noopener">Supabase</a>. Sign in with Apple and Google Sign-In share
+      your email address (or Apple's private relay address) and, if you allow it, your name. We
+      use the first name as a display name and nothing else.
     </p>
     <p>
       We may occasionally email account holders to ask how PocketChomp is working for them. It is
@@ -120,8 +121,8 @@ const LAST_UPDATED = "November 27, 2026";
 
     <h3 class="fs-xs">Label scanning</h3>
     <p>
-      Nutrition-label scanning runs entirely on your phone using Google ML Kit. The image never
-      leaves the device.
+      Nutrition-label scanning runs entirely on your phone using Apple Vision on iOS and Google
+      ML Kit on Android. The image never leaves the device.
     </p>
 
     <h3 class="fs-xs">Adding foods to the shared database (signed in)</h3>
@@ -149,8 +150,8 @@ const LAST_UPDATED = "November 27, 2026";
     <h3 class="fs-xs">Voice and typed logging</h3>
     <p>
       Speech recognition uses the speech service built into your phone, and the text is parsed
-      on the device. Depending on your Android settings, your phone may send audio to Google for
-      recognition.
+      on the device. Depending on your device settings, your phone may send audio to Apple or
+      Google for recognition.
     </p>
     <p>
       If usage analytics are on, we keep a copy of the text (what you typed, or what your phone
@@ -180,28 +181,32 @@ const LAST_UPDATED = "November 27, 2026";
   </section>
 
   <section>
-    <h2 class="fs-s">Health Connect</h2>
+    <h2 class="fs-s">Apple Health and Health Connect</h2>
     <p>
-      On Android you can optionally connect PocketChomp to Health Connect. If you grant
-      permission, the app reads the following data types: steps, exercise sessions, heart rate,
-      weight, height, active calories burned and total calories burned. Access is read-only. PocketChomp never writes
-      to Health Connect.
+      You can optionally connect PocketChomp to Apple Health on iOS or Health Connect on Android.
+      If you grant permission, the app reads:
     </p>
+    <ul>
+      <li><strong>Apple Health (iOS):</strong> steps, workouts, heart rate, weight, height, date of birth and biological sex.</li>
+      <li><strong>Health Connect (Android):</strong> steps, exercise sessions, heart rate, weight, height, active calories burned and total calories burned.</li>
+    </ul>
+    <p>Access is read-only. PocketChomp never writes to Apple Health or Health Connect.</p>
     <p>We use this data only to:</p>
     <ul>
       <li>estimate your daily activity level and, if you choose, adjust your calorie target for the workouts you log;</li>
       <li>measure the calories a workout burned (when your device records only total calories, we subtract your resting energy for the workout's duration);</li>
-      <li>pre-fill your weight and height so you do not have to type them.</li>
+      <li>pre-fill your profile details (such as weight, height, date of birth and sex) so you do not have to type them.</li>
     </ul>
     <p>
-      Other Health Connect records (steps, heart rate and the raw calorie readings) stay on your
-      phone. If you are signed in, two things are synced with your profile so your diary and
-      targets match across devices: a summary (your computed activity level, average daily steps
-      and average active calories) and your workouts as diary entries (type, name, start time,
-      duration, calories and the app that recorded them). Health Connect data is never used for
-      advertising, never sold, and never shared with third parties. It is stored only in our own
-      database. You can revoke access at any time in Android settings or in Health Connect, and
-      deleting your account removes the synced summary and workouts.
+      Raw step, heart rate and calorie readings stay on your phone. If you are signed in, your
+      weight readings, daily activity summary (computed activity level, average daily steps and
+      average active calories), and workouts as diary entries (type, name, start time, duration,
+      calories and source app) sync with your profile so your diary and targets match across
+      devices. Apple Health and Health Connect data are never used for advertising, marketing or
+      data mining, never sold, and never shared with third parties — including analytics or AI
+      providers. They are stored only on your device and, if you sign in, in our own database for
+      your cloud backup. You can revoke access at any time in the Apple Health app or in Android
+      Health Connect, and deleting your account removes the synced copy immediately.
     </p>
   </section>
 
@@ -213,8 +218,9 @@ const LAST_UPDATED = "November 27, 2026";
     </p>
     <ul>
       <li>
-        <strong>Crash and error reports are always on.</strong> They contain the error, the
-        app version and device model. They never contain your food log, profile or screen content.
+        <strong>Crash and error reports are on by default.</strong> They contain the error, the
+        app version and device model, and never contain your food log, profile or screen content.
+        You can turn them off any time under Settings &rsaquo; Privacy &amp; Data.
       </li>
       <li>
         <strong>Usage analytics are off by default.</strong> If you turn on "Share usage
@@ -222,11 +228,6 @@ const LAST_UPDATED = "November 27, 2026";
         words you type into food search, and (described above) your voice and typed meal descriptions.
         If you are also signed in, the names of foods you created may be sent to the Gemini API so
         the app can pick a better icon for them. Turning it off stops collection immediately.
-      </li>
-      <li>
-        <strong>We count app opens.</strong> Each launch sends one event carrying only the
-        random per-install device id, so we can tell how many people use PocketChomp. It carries
-        no food log, profile or behaviour, and it is not affected by the analytics switch.
       </li>
     </ul>
     <p>
@@ -248,8 +249,8 @@ const LAST_UPDATED = "November 27, 2026";
   <section id="purchases">
     <h2 class="fs-s">Purchases</h2>
     <p>
-      PocketChomp+ is sold through Google Play. Google handles payment and holds your billing
-      details. We never see your card. We use <a href="https://www.revenuecat.com/privacy" rel="noopener">RevenueCat</a> to confirm
+      PocketChomp+ is sold through Apple's App Store on iOS and Google Play on Android. Apple or
+      Google handles payment and holds your billing details. We never see your card. We use <a href="https://www.revenuecat.com/privacy" rel="noopener">RevenueCat</a> to confirm
       the subscription is active. RevenueCat receives your account id and purchase status. If you
       have an account, it also holds your email so we can find you for a receipt, a refund or a
       billing dispute. Guests are never asked for one. Your name is never sent.
@@ -294,7 +295,7 @@ const LAST_UPDATED = "November 27, 2026";
       States. We choose providers with published privacy commitments and send them the minimum
       each feature needs. In guest mode with analytics off, the only data that ever leaves your
       phone is a barcode number or the words of a search your phone cannot answer on its own,
-      the ids of your saved foods once a day, a crash report, an anonymous app-open count, a
+      the ids of your saved foods once a day, a crash report (if crash reporting is on), a
       subscription check with RevenueCat, an update check with Expo, and whatever you send when
       you use a Plus feature. Like any server, ours also sees the IP
       address a request comes from (see <em>Abuse limits</em> above).
@@ -322,7 +323,7 @@ const LAST_UPDATED = "November 27, 2026";
       <li><strong>Stay a guest.</strong> The full app works without an account.</li>
       <li><strong>Export.</strong> Download your food log as CSV from Settings.</li>
       <li><strong>Delete.</strong> Delete all local data from Settings, or delete your account and synced data. Details on the <a href="/delete-account">account deletion page</a>.</li>
-      <li><strong>Turn things off.</strong> Analytics, cloud sync and Health Connect are each independent switches.</li>
+      <li><strong>Turn things off.</strong> Analytics, crash reports, cloud sync, Apple Health and Health Connect are each independent switches.</li>
       <li><strong>Ask us.</strong> Under Canadian privacy law (PIPEDA) you can ask what personal information we hold about you, have it corrected, or withdraw consent. Email us and we will respond within 30 days.</li>
     </ul>
   </section>

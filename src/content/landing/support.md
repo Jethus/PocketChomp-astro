@@ -9,9 +9,9 @@ topics:
   - heading: A food looks wrong
     body: Send the food name and what the label actually says. Database corrections go in for everyone, not just your copy.
   - heading: PocketChomp+ billing
-    body: Subscriptions are handled by Google Play. Manage, cancel or request a refund from the app's More tab, or in the Play Store under Payments and subscriptions.
+    body: Subscriptions are handled by Apple's App Store on iOS and Google Play on Android. Manage, cancel or request a refund from the app's More tab, in iOS Settings under Subscriptions, or in Google Play under Payments and subscriptions.
   - heading: Your data
     body: Export to CSV any time from inside the app. Account deletion has its own page, and it removes the server copy as well.
 stuckHeadline: Still stuck?
-stuckBody: Email {email}. Include your device and Android version if it is a bug.
+stuckBody: Email {email}. Include your device and iOS or Android version if it is a bug.
 ---

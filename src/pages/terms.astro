@@ -1,14 +1,14 @@
 ---
 import LegalLayout from "../layouts/LegalLayout.astro";
 
-const LAST_UPDATED = "November 16, 2026";
+const LAST_UPDATED = "December 8, 2026";
 ---
 
 <LegalLayout
   title="Terms of Service"
   description="The terms for using the PocketChomp app and pocketchomp.com: your account, PocketChomp+ subscriptions and cancelling, food data accuracy, and your data."
   lastUpdated={LAST_UPDATED}
-  lede="These terms are short on purpose. They cover the PocketChomp Android app, PocketChomp+ and this website. By using any of them you agree to what is written here."
+  lede="These terms are short on purpose. They cover the PocketChomp iOS and Android apps, PocketChomp+ and this website. By using any of them you agree to what is written here."
 >
   <section>
     <h2 class="fs-s">1. Who we are</h2>
@@ -53,18 +53,18 @@ const LAST_UPDATED = "November 16, 2026";
     </p>
     <h3 class="fs-xs">Billing</h3>
     <ul>
-      <li>Plus is billed through Google Play at the price shown there. New subscribers to the annual plan get a 14-day free trial unless Google Play states otherwise.</li>
-      <li>Subscriptions renew automatically until you cancel. Cancel any time in Google Play under Subscriptions. Cancelling stops the next renewal and does not refund the current period.</li>
-      <li>Refunds follow the <a href="https://support.google.com/googleplay/answer/2479637" rel="noopener">Google Play refund policy</a>. Contact us if you have a problem and we will help where we can.</li>
-      <li>Deleting your PocketChomp account does not cancel a Google Play subscription. You must cancel it in Google Play.</li>
-      <li>We may change Plus pricing with notice in the app or by email. Changes apply from your next renewal.</li>
+      <li>Plus is billed through Apple's App Store on iOS or Google Play on Android at the price shown at purchase. Eligible new subscribers to the annual plan get a 14-day free trial unless the store states otherwise.</li>
+      <li>Subscriptions renew automatically at the same price unless you cancel at least 24 hours before the end of the current period. Manage or cancel any time in iOS Settings (Apple Account &rsaquo; Subscriptions) or in Google Play under Subscriptions. Cancelling stops the next renewal and does not refund the current period.</li>
+      <li>Refunds are handled by the store you subscribed through: <a href="https://reportaproblem.apple.com/" rel="noopener">Apple's App Store refund process</a> on iOS or the <a href="https://support.google.com/googleplay/answer/2479637" rel="noopener">Google Play refund policy</a> on Android. Contact us if you have a problem and we will help where we can.</li>
+      <li>Deleting your PocketChomp account does not cancel an App Store or Google Play subscription. You must cancel it with Apple or Google.</li>
+      <li>We may change Plus pricing with notice from the store or by email. Changes apply from your next renewal.</li>
     </ul>
   </section>
 
   <section>
     <h2 class="fs-s">5. Accounts</h2>
     <p>
-      An account is optional. If you create one, keep your email account and Google account
+      An account is optional. If you create one, keep your email, Apple, or Google account
       secure, since they are how you sign in. You are responsible for activity under your account.
       One account per person, please. You can delete your account at any time. See the <a href="/delete-account">account deletion page</a>.
     </p>
@@ -111,10 +111,11 @@ const LAST_UPDATED = "November 16, 2026";
   </section>
 
   <section>
-    <h2 class="fs-s">9. Health Connect</h2>
+    <h2 class="fs-s">9. Apple Health and Health Connect</h2>
     <p>
-      Connecting Health Connect is optional. Activity and weight data read from it feeds
-      estimates only. You can revoke access in Android at any time.
+      Connecting Apple Health (iOS) or Health Connect (Android) is optional and read-only.
+      Activity and weight data read from it feed estimates only. You can revoke access in the
+      Apple Health app or Android settings at any time.
     </p>
   </section>
 
@@ -135,7 +136,7 @@ const LAST_UPDATED = "November 16, 2026";
     <p>
       The app, the website, the PocketChomp name and logo, and our own code and design are ours
       and protected by copyright and trademark law. We give you a personal, non-transferable
-      licence to use the app on your Android devices. That licence ends if you break these terms.
+      licence to use the app on your iOS and Android devices. That licence ends if you break these terms.
       Open-source components inside the app are covered by their own licences, listed in the
       app under About.
     </p>
