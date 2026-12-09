@@ -6,50 +6,35 @@ funding: PocketChomp is paid for by PocketChomp+ subscribers, not by advertisers
 freeTitle: Free
 freeNote: No account required.
 premiumTitle: PocketChomp+
-premiumNote: $6.99 a month, or $39.99 a year with a 14-day free trial.
+premiumNote: $6.99 a month, or $39.99 a year with a 14-day free trial on the annual plan.
 premiumPrice: $39.99/yr
 comparison:
   - feature: Unlimited barcode scanning
     free: true
     plus: true
-  - feature: Label scanning
+  - feature: Nutrition label scanning
     free: true
     plus: true
-  - feature: Search and typed logging
+  - feature: Food search and manual entry
     free: true
     plus: true
-  - feature: Full micronutrient tracking
+  - feature: Full macros and micronutrients
     free: true
     plus: true
   - feature: Custom foods and recipes
     free: true
     plus: true
+  - feature: Favourites with saved portions
+    free: true
+    plus: true
+  - feature: Custom dashboard and hide calories
+    free: true
+    plus: true
   - feature: Fasting timer
     free: true
     plus: true
-  - feature: Offline logging
+  - feature: Offline logging and cloud sync
     free: true
-    plus: true
-  - feature: Insights history
-    free: 30 days
-    plus: Any range
-  - feature: Active goals
-    free: "2"
-    plus: Unlimited
-  - feature: Photo logging
-    free: false
-    plus: true
-  - feature: Voice logging
-    free: false
-    plus: true
-  - feature: Recipe import from a URL
-    free: false
-    plus: true
-  - feature: Adaptive calorie targets
-    free: false
-    plus: true
-  - feature: Favourites that remember your portion
-    free: false
     plus: true
   - feature: CSV export
     free: true
@@ -57,4 +42,28 @@ comparison:
   - feature: Ad-free
     free: true
     plus: true
+  - feature: Adaptive targets and weekly check-ins
+    free: false
+    plus: true
+  - feature: Weekly calorie budget
+    free: false
+    plus: true
+  - feature: Nutrient trends, rankings and gaps
+    free: false
+    plus: true
+  - feature: Photo logging
+    free: "3 / mo"
+    plus: Unlimited
+  - feature: Describe and voice logging
+    free: "5 / mo"
+    plus: Unlimited
+  - feature: Recipe import from a URL
+    free: "2 / mo"
+    plus: Unlimited
+  - feature: Insights history
+    free: 30 days
+    plus: Any range
+  - feature: Active goals
+    free: "2"
+    plus: Unlimited
 ---

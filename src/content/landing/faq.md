@@ -5,7 +5,7 @@ contactLabel: Ask me directly
 contactHref: /support
 items:
   - q: Is PocketChomp really free?
-    a: Yes. Barcode scanning, label scanning, search, typed meal descriptions, every micronutrient, custom goals, custom foods and recipes, offline use and CSV export are all free, with no ads and no scan limit. PocketChomp+ is an optional subscription that adds photo and voice logging, adaptive targets and longer-range insights. It never takes the basics away.
+    a: Yes. Barcode scanning, label scanning, food search, every micronutrient, custom goals, custom foods and recipes, saved-portion favourites, offline use and CSV export are all free, with no ads and no scan limit. You also get free monthly tries of photo, Describe and voice logging, and recipe URL import. PocketChomp+ lifts those monthly caps and adds adaptive targets, weekly calorie budgets and multi-day nutrient trends. It never takes the basics away.
   - q: How is it different from MyFitnessPal?
     a: Barcode scanning is free here, where MyFitnessPal keeps it for Premium. There are no ads, no account is required, it works offline, and every micronutrient is free. MyFitnessPal also runs on iPhone and the web; PocketChomp is Android only for now. The full side-by-side comparison is on this site under PocketChomp vs MyFitnessPal.
   - q: Do I need an account?
@@ -27,5 +27,5 @@ items:
   - q: Does it work outside Canada?
     a: Yes. USDA foods ship inside the app next to Health Canada's, and barcode lookups fall back to Open Food Facts' worldwide database. Canadian groceries have the deepest coverage; US store brands are thinner. It is on Google Play in the US too, priced in your local currency.
   - q: What does PocketChomp+ cost?
-    a: $6.99 a month, or $39.99 a year with a 14-day free trial. It is optional, and the free tier is a complete logging app rather than a trial of a paid one.
+    a: $6.99 a month, or $39.99 a year with a 14-day free trial on the annual plan. It is optional, and the free tier is a complete logging app rather than a trial of a paid one.
 ---
