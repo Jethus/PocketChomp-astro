@@ -41,6 +41,9 @@ const schema = {
       spatialCoverage: "Canada",
       dateModified: foodStats.countedAt,
       isAccessibleForFree: true,
+      // The terms (section 7) name each source and its licence; no single open licence covers the mix.
+      license: new URL("/terms", canonical).href,
+      creator: { "@type": "Organization", "@id": new URL("/#organization", canonical).href, name: "PocketChomp", url: new URL("/", canonical).href },
     },
     {
       "@type": "FAQPage",
