@@ -14,6 +14,8 @@ import { ogPath, OG_WIDTH, OG_HEIGHT } from "../lib/og-cards";
 
 interface Props {
   title: string;
+  /** Skip the "| PocketChomp" suffix when the title already leads with the brand. */
+  exactTitle?: boolean;
   description?: string;
   /**
    * Social card. Either a generated card path from src/pages/og/[...slug].png.ts
@@ -26,6 +28,7 @@ interface Props {
 
 const {
   title,
+  exactTitle = false,
   description = SITE_DESCRIPTION,
   image = ogPath("default"),
   ogType = "website",
@@ -35,7 +38,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const imageURL = new URL(typeof image === "string" ? image : image.src, Astro.site);
 const imageSize =
   typeof image === "string" ? { width: OG_WIDTH, height: OG_HEIGHT } : { width: image.width, height: image.height };
-const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
+const pageTitle = exactTitle || title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 const themeBootstrapScript = getThemeBootstrapScript();
 
 Astro.csp?.insertScriptHash(

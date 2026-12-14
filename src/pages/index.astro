@@ -17,14 +17,11 @@ import { getImage } from "astro:assets";
 import { getEntry } from "astro:content";
 import { founder, organizationRef } from "../lib/schema";
 
-const PAGE_TITLE = "Free Canadian Calorie Counter & Macro Tracker App";
+const PAGE_TITLE = "PocketChomp: Free Canadian Calorie Counter & Macro Tracker";
 const PAGE_DESCRIPTION = SITE_DESCRIPTION;
 
-// The homepage carried no structured data at all, while the tools, blog and
-// comparison pages all emit some. Prices and the platform match what the app
-// actually ships; keep them in step with /plus. The screenshots and logo give
-// answer engines the app's own images; without them ChatGPT's app card showed
-// another app's screens for "PocketChomp".
+// The homepage carries WebSite, Organization and SoftwareApplication markup so
+// search and answer engines tie the brand, site and listings to one entity.
 const rail = await getEntry("landingScreenRail", "screen-rail");
 const screenshots = await Promise.all(
   (rail?.data.screens ?? []).map(async (screen) => ({
@@ -36,8 +33,14 @@ const screenshots = await Promise.all(
 const org = organizationRef(Astro.site!);
 const logoURL = org.logo;
 const homeURL = org.url;
-// Who makes the app, so answer engines tie the brand, the site and the Play listing
-// to one entity. Blog posts name the same Organization and Person (src/lib/schema.ts).
+const websiteLd = {
+  "@type": "WebSite",
+  "@id": `${homeURL}#website`,
+  url: homeURL,
+  name: "PocketChomp",
+  alternateName: ["Pocket Chomp", "pocketchomp.com"],
+  publisher: { "@id": org["@id"] },
+};
 const orgLd = {
   ...org,
   // Google corrects "pocketchomp" to "pocket champ"; name the two-word spelling too.
@@ -45,10 +48,17 @@ const orgLd = {
   email: "josh@pocketchomp.com",
   founder: founder(Astro.site!),
   address: { "@type": "PostalAddress", addressRegion: "ON", addressCountry: "CA" },
-  sameAs: [PLAY_STORE_URL, "https://www.tiktok.com/@pocketchomp", "https://www.instagram.com/pocketchomp/"],
+  sameAs: [
+    PLAY_STORE_URL,
+    "https://www.tiktok.com/@pocketchomp",
+    "https://www.instagram.com/pocketchomp/",
+    "https://alternativeto.net/software/pocketchomp/",
+    "https://trycanadian.ca/brands/pocketchomp",
+  ],
 };
 const appLd = {
   "@type": "SoftwareApplication",
+  "@id": `${homeURL}#app`,
   name: "PocketChomp",
   alternateName: "Pocket Chomp",
   publisher: { "@id": orgLd["@id"] },
@@ -57,6 +67,7 @@ const appLd = {
   description: PAGE_DESCRIPTION,
   url: homeURL,
   installUrl: PLAY_STORE_URL,
+  sameAs: [PLAY_STORE_URL, "https://alternativeto.net/software/pocketchomp/"],
   image: logoURL,
   screenshot: screenshots,
   offers: [
@@ -79,9 +90,9 @@ const appLd = {
 };
 ---
 
-<BaseLayout title={PAGE_TITLE} description={PAGE_DESCRIPTION}>
+<BaseLayout title={PAGE_TITLE} exactTitle description={PAGE_DESCRIPTION}>
   <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": [orgLd, appLd] })} />
+    <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": [websiteLd, orgLd, appLd] })} />
   </Fragment>
   <Header />
   <main>
