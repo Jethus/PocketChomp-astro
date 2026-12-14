@@ -1,7 +1,7 @@
 ---
 import LegalLayout from "../layouts/LegalLayout.astro";
 
-const LAST_UPDATED = "December 8, 2026";
+const LAST_UPDATED = "December 14, 2026";
 ---
 
 <LegalLayout
@@ -147,17 +147,25 @@ const LAST_UPDATED = "December 8, 2026";
       License, so deleting your account does not remove it there.
     </p>
 
-    <h3 class="fs-xs">Voice and typed logging</h3>
+    <h3 class="fs-xs">Describe and voice logging</h3>
     <p>
-      Speech recognition uses the speech service built into your phone, and the text is parsed
-      on the device. Depending on your device settings, your phone may send audio to Apple or
-      Google for recognition.
+      Speech recognition uses the speech service built into your phone. Depending on your device
+      settings, your phone may send audio to Apple or Google for recognition.
     </p>
     <p>
-      If usage analytics are on, we keep a copy of the text (what you typed, or what your phone
-      transcribed), the foods and portions the app matched, and what you finally logged, so we can
-      measure and improve matching. It is stored without your name, account or device id, so it
-      cannot be tied back to you. With analytics off, none of it leaves your phone.
+      When you are online, the meal description you type or speak (and any follow-up fix you enter)
+      is sent to our server and then to the Gemini API from Google to identify the foods and
+      portions. We do not store that text when usage analytics are off. When offline or if the
+      service is unavailable, the app falls back to an on-device parser. As with photo logging,
+      our server records token counts and latency for each request (never the text or result);
+      if usage analytics are on, those counts are also sent to PostHog under the app's anonymous
+      device id.
+    </p>
+    <p>
+      If usage analytics are on, we also keep a copy of the text (what you typed, or what your
+      phone transcribed), the foods and portions the app matched, and what you finally logged, so
+      we can measure and improve matching. It is stored without your name, account or device id,
+      so it cannot be tied back to you.
     </p>
 
     <h3 class="fs-xs">CSV export</h3>
@@ -297,7 +305,7 @@ const LAST_UPDATED = "December 8, 2026";
       phone is a barcode number or the words of a search your phone cannot answer on its own,
       the ids of your saved foods once a day, a crash report (if crash reporting is on), a
       subscription check with RevenueCat, an update check with Expo, and whatever you send when
-      you use a Plus feature. Like any server, ours also sees the IP
+      you use photo, Describe, voice, or recipe-import features. Like any server, ours also sees the IP
       address a request comes from (see <em>Abuse limits</em> above).
     </p>
   </section>
@@ -308,7 +316,7 @@ const LAST_UPDATED = "December 8, 2026";
       <li>Synced account data: until you delete your account, then removed immediately.</li>
       <li>Which account scanned a shared food's label: until you delete your account. The food itself stays in the shared database.</li>
       <li>Nutrition values sent to Open Food Facts: published by them with no account attached. We keep a record of what was sent and when.</li>
-      <li>Photos and recipe pages sent to Plus features: not stored.</li>
+      <li>Photos, recipe pages, and meal descriptions sent to Plus features (with analytics off): not stored.</li>
       <li>Voice and typed meal descriptions (analytics on only): kept with no account or device id, so they cannot be traced to you or singled out for deletion.</li>
       <li>Crash and analytics events: retained by PostHog under our account, tied to the device id only.</li>
       <li>IP address or account id recorded for abuse limits: about a week.</li>
