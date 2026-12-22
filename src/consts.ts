@@ -3,7 +3,7 @@
 
 export const SITE_TITLE = "PocketChomp";
 export const SITE_DESCRIPTION =
-  "PocketChomp is a Canadian calorie counter and macro tracker built on the stores you actually shop at. Free barcode scanning, no account, your data stays yours.";
+  "PocketChomp is a Canadian calorie counter and macro tracker for Android, with Canadian groceries and restaurants. Free barcode scanning, no ads, no account.";
 
 /**
  * Google Play listing. The app is in open testing, so the listing installs it

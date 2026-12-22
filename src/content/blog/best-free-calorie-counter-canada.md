@@ -4,10 +4,17 @@ metaTitle: "Best Free Calorie Counter Apps in Canada (2026)"
 description: "Most roundups of free calorie counters are written for the US and skip the part where the barcode scanner went behind a paywall. Here is what eight apps actually give you for free in Canada, including FoodNoms, Cronometer, MyNetDiary, MacroFactor and PocketChomp."
 metaDescription: "What eight calorie counters actually give Canadians for free in 2026: barcode scanning, ads, Canadian groceries, FoodNoms, Cronometer, MacroFactor and more."
 pubDate: "2026-11-24"
+updatedDate: "2026-12-22"
 tags: ["Guide"]
 faq:
   - q: "What is the best free calorie counting app in Canada?"
-    a: "It really comes down to your phone and what bugs you most. On iPhone, FoodNoms (private, no ads, indie) and Cronometer (Canadian, out of Revelstoke, BC) are hard to beat, and MyNetDiary is great if you want an ad-free database. On Android, PocketChomp is built around Canadian groceries and Health Canada's Canadian Nutrient File with free barcode scanning, no ads, no account required and an offline diary."
+    a: "On Android, my pick is PocketChomp, which I make: free barcode scanning, no ads, no account, an offline diary, and a database built on Canadian groceries and Health Canada's Canadian Nutrient File. If you want a longer track record, Cronometer is Canadian too. On iPhone, go with FoodNoms (private, no ads), Cronometer or MyNetDiary (no ads), because PocketChomp isn't there yet."
+  - q: "Is there a calorie counter app made in Canada?"
+    a: "Yes, at least two. PocketChomp is made in Toronto and built around Canadian store brands and restaurants, with no ads and no account needed. It's on Android. Cronometer is made in Revelstoke, BC, runs on iPhone, Android and the web, and is strongest on whole foods and micronutrients."
+  - q: "Which free calorie counter has no ads and doesn't need an account?"
+    a: "In this comparison, PocketChomp on Android and FoodNoms on iPhone. Both also scan barcodes for free. MyNetDiary has no ads either, but you need an account."
+  - q: "Which calorie counter has Tim Hortons and other Canadian restaurants?"
+    a: "PocketChomp has the Canadian menus for Tim Hortons, McDonald's, Subway, Harvey's, Swiss Chalet, Earls, Booster Juice and Mary Brown's, taken from each chain's own nutrition numbers. FatSecret has a decent Canadian restaurant catalogue too. In any app, check that the entry is the Canadian one, because the US recipe is often different."
   - q: "Which calorie counter apps still have a free barcode scanner in 2026?"
     a: "Cronometer, FoodNoms, MyNetDiary, FatSecret and PocketChomp all keep barcode scanning free in Canada with no daily cap. MyFitnessPal moved barcode scanning to Premium in 2022, Lose It! moved it to Premium for new free accounts in 2026, and MacroFactor has no free tier."
   - q: "Does MacroFactor have a free version?"
@@ -25,6 +32,13 @@ Looking for a free calorie counter in Canada is weirdly frustrating. You downloa
 Almost every roundup you find on Google is written for the US and hasn't been updated properly since the big paywall changes. Half of them still call MyFitnessPal and Lose It! the best free apps, even though both now charge over CA$100 a year just to scan a barcode.
 
 Full disclosure before you read further: I'm a solo dev in Toronto and I build [PocketChomp](/). I'll still tell you straight when one of the other apps is a better pick for you. Especially if you're on iPhone, because PocketChomp is Android-only right now.
+
+## The short version
+
+- **Android, and you buy Canadian groceries:** PocketChomp. Free barcode scanning, no ads, no account, works offline.
+- **iPhone, and you care about privacy:** FoodNoms.
+- **iPhone, Android or web, and you want deep micronutrients:** Cronometer. It's Canadian too, but the free version has ads.
+- **You want a huge database and don't mind paying:** MyFitnessPal.
 
 ## The quick table (Canada, 2026)
 
@@ -69,7 +83,7 @@ If Cronometer feels a bit too clinical and you don't want ads, MyNetDiary is the
 ### PocketChomp (my app)
 I built PocketChomp mostly out of frustration. I wanted an app that actually had Canadian groceries from Loblaws, No Frills, Sobeys, Metro, Walmart and Costco, didn't charge $100+ a year to scan a barcode, and didn't force me to make an account just to log breakfast.
 
-Everything core is free with zero ads: unlimited barcode scanning, on-device label scanning (works on bilingual English/French labels including commas like `0,5 g`), Health Canada's CNF plus Canadian store brands and [Canadian restaurant menus](/restaurants), macros in grams, all tracked micronutrients, CSV export, and Mindful mode if you want to hide calories completely and just look at protein or fibre. Your food log stays on your phone by default, works offline, and there's a [Data Receipt](/blog/what-leaves-your-phone) in settings that shows every request the app sends.
+Everything core is free with zero ads: unlimited barcode scanning, on-device label scanning (works on bilingual English/French labels including commas like `0,5 g`), Health Canada's CNF plus Canadian store brands and [Canadian restaurant menus](/restaurants) like Tim Hortons, Harvey's and Swiss Chalet, macros in grams, all tracked micronutrients, CSV export, and Mindful mode if you want to hide calories completely and just look at protein or fibre. Your food log stays on your phone by default, works offline, and there's a [Data Receipt](/blog/what-leaves-your-phone) in settings that shows every request the app sends.
 
 Being upfront about the downsides: it's Android-only for now, there's no web app, and the database is smaller than MyFitnessPal's if you buy a lot of niche imported stuff. PocketChomp+ is optional at CA$39.99/yr and covers things that cost money to run (photo/voice logging, URL recipe import) plus adaptive targets and trends past 30 days.
 
@@ -81,6 +95,10 @@ Worth mentioning if you want something cross-platform that quietly never paywall
 People bring up MacroFactor in literally every Reddit thread on this topic, so it feels weird to leave it off. **MacroFactor does not have a free version.** You get a 7-day trial, and after that it's CA$15.49/month, CA$59.99 for six months, or CA$90.99/year.
 
 Honestly, I respect that a lot more than apps that advertise "free" and then nag you every three taps. There are no ads, the adaptive calorie algorithm is genuinely best-in-class, and the price is the real price. If you're happy paying for a tracker and want coaching-style weekly adjustments, MacroFactor is great. It just isn't free.
+
+## What about Cal AI?
+
+Also not free. You can download it and do the setup, but scanning food needs a subscription. I wrote up the Canadian prices, the trial and how to cancel in [is Cal AI free?](/blog/is-cal-ai-free)
 
 ## Why I'd skip MyFitnessPal and Lose It! in 2026
 

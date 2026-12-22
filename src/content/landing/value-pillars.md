@@ -3,7 +3,7 @@ headline: Three things I won't compromise on.
 ctaNote: Free on Android · iPhone users can join the list below
 items:
   - headline: Your groceries actually scan.
-    description: Built on Health Canada's nutrient file plus the store brands you actually buy at Loblaws, Sobeys, Metro, Walmart and Costco. Metric first, and yes — it's fibre.
+    description: Built on Health Canada's nutrient file plus the store brands you actually buy at Loblaws, Sobeys, Metro, Walmart and Costco. Tim Hortons, Harvey's and Swiss Chalet are in there too. Metric first, and yes — it's fibre.
     icon: maple
     tone: canadian
   - headline: No paying just to scan a barcode.

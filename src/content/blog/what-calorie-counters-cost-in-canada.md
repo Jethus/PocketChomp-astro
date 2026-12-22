@@ -70,6 +70,8 @@ BitePal is the photo-first one with the raccoon. It's free to download, and what
 
 You can skip the paywall, but then you have to sign in with Google to go any further. I couldn't find anywhere BitePal says which features are free and which are paid, so it isn't in the tables.
 
+Cal AI is the other big photo app. Its prices are harder to pin down, so it got its own post: [is Cal AI free?](/blog/is-cal-ai-free)
+
 ## PocketChomp
 
 Free gets you unlimited barcode scanning, nutrition label scanning, the Canadian food database, custom foods and recipes, every nutrient, your own targets, sync, no ads and no account. The full free and paid split is on the [Plus page](/plus).
