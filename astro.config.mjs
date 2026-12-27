@@ -8,9 +8,9 @@ const SITE = "https://pocketchomp.com";
 const TODAY = new Date().toLocaleDateString("en-CA", { timeZone: "America/Toronto" });
 
 // <lastmod> for the pages that carry a real date: blog posts (updatedDate,
-// else pubDate) and restaurant pages (checked), plus their hubs at the newest
-// of those. Everything else gets none, since a build date would change on
-// every deploy and teach Google to ignore the field.
+// else pubDate), plus the blog hub at the newest of those. Everything else
+// gets none, since a build date would change on every deploy and teach Google
+// to ignore the field.
 function frontmatterDates(dir, fields) {
   const dates = new Map();
   for (const file of readdirSync(dir)) {
@@ -33,7 +33,7 @@ function frontmatterDates(dir, fields) {
 
 function lastmodByUrl() {
   const byUrl = new Map();
-  for (const [section, fields] of [["blog", ["updatedDate", "pubDate"]], ["restaurants", ["checked"]]]) {
+  for (const [section, fields] of [["blog", ["updatedDate", "pubDate"]]]) {
     const dates = frontmatterDates(`./src/content/${section}`, fields);
     for (const [slug, date] of dates) byUrl.set(`${SITE}/${section}/${slug}`, date);
     const newest = [...dates.values()].sort().at(-1);

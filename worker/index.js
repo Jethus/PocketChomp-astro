@@ -18,6 +18,11 @@ const RETIRED_PATHS = new Map([
   ["/blog/what-is-free-and-what-is-paid", "/plus"],
 ]);
 
+// Permanently removed sections and legacy pre-PocketChomp dated blog paths
+// (the domain was previously a gaming blog through 2024). Return 410 Gone so
+// crawlers drop them cleanly rather than retrying 404s.
+const GONE_PATH = /^(\/restaurants(\/|$)|\/20(0\d|1\d|2[0-4])\/)/;
+
 /** Clean poster/QR campaign tags from /go/<tag> for Play Store install referrers. */
 function parseQrTag(pathname) {
   const raw = pathname.replace(/^\/go\/?/, "").replace(/\/$/, "").toLowerCase();
@@ -54,6 +59,15 @@ export default {
     const retired = RETIRED_PATHS.get(url.pathname.replace(/\/$/, ""));
     if (retired) {
       return Response.redirect(new URL(retired, url).toString(), 301);
+    }
+    if (GONE_PATH.test(url.pathname)) {
+      return new Response("Gone", {
+        status: 410,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "public, max-age=86400",
+        },
+      });
     }
     // Crawlers guess /sitemap.xml; the build writes sitemap-index.xml. Serve
     // the same index at both so there is no second file to keep in sync.

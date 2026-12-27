@@ -7,8 +7,6 @@ groups:
         href: /plus
       - label: Food database
         href: /database
-      - label: Restaurant nutrition
-        href: /restaurants
       - label: Calculators
         href: /tools
       - label: Field Notes
