@@ -57,7 +57,7 @@ Below the headline is every place it went, and what for:
 - PocketChomp server: Supabase, hosted in Canada
 - Analytics (PostHog): crash reports and usage analytics, in the United States
 - Open Food Facts: only a barcode my database doesn't have
-- Google Gemini (AI): only if you use photo logging or recipe import
+- Google Gemini (AI): only if you use photo logging, Describe and voice logging (when online), or recipe import
 
 Some requests go to my server and get passed on, like a photo going to Gemini. Those come back with a note saying what was forwarded, so the receipt lists "Google Gemini (AI), through our server" as its own line. That's counted before the photo is sent on, so it still shows up if Gemini then fails.
 

@@ -60,7 +60,7 @@ theyWin:
   - "iPhone and web apps today (PocketChomp is Android-only for now)"
   - "84 lab-analyzed micronutrients via NCCDB — unmatched if you track amino acids and trace minerals closely"
   - "Years of integrations (Garmin, Oura, Fitbit, Apple Health, Strava and more)"
-  - "Built-in fasting timer and professional dietitian/coach tools"
+  - "Professional dietitian and coach tools"
 faq:
   - q: "Is Cronometer a Canadian company?"
     a: "Yes. Cronometer is based in Revelstoke, British Columbia, and PocketChomp is built by an independent developer in Toronto, Ontario. Both keep barcode scanning and core micronutrient tracking free."
