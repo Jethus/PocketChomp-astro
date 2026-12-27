@@ -86,4 +86,4 @@ Occasionally I'll write something philosophical. This is one of those. Next week
 
 ---
 
-*If this resonates — if you also have three abandoned trackers on your phone — I'd love to have you in the beta. It's free. There's no account required to try it. You can export everything you log. You can delete it all with two taps. That's the deal.*
+*If this resonates — if you also have three abandoned trackers on your phone — try PocketChomp on Google Play. The basics are free, and there's no account required to try it. You can export everything you log. You can delete it all with two taps. That's the deal.*
